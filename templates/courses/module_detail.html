@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ module.title }} - {{ course.title }}{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-2" data-aos="fade-right"><i class="fa-solid fa-list-check text-limex mr-2"></i>{{ module.title }}</h1>
+<p class="mb-3">{{ module.description }}</p>
+
+{% if module.youtube_video_id %}
+  <div class="aspect-video mb-4" data-aos="fade-up">
+    <iframe class="w-full h-full" src="https://www.youtube.com/embed/{{ module.youtube_video_id }}" title="YouTube video" frameborder="0" allowfullscreen></iframe>
+  </div>
+{% endif %}
+
+{% if module.challenge %}
+  <a class="px-3 py-2 rounded text-blackx inline-flex items-center gap-2" style="background:#C0FF6B;" href="{% url 'challenges:challenge_detail' course.pk module.order %}"><i class="fa-solid fa-puzzle-piece"></i> Abrir Desafio</a>
+{% else %}
+  <p class="text-sm text-[var(--muted)]">Sem desafio associado.</p>
+{% endif %}
+
+{% endblock %}

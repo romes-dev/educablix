@@ -1,0 +1,24 @@
+<nav class="sticky top-0 z-40 backdrop-blur bg-[var(--bg)]/85 border-b" style="border-color:#D5D5D5;">
+  <div class="container mx-auto p-4 flex items-center justify-between" data-aos="fade-down">
+  <a href="/" class="font-bold text-xl flex items-center gap-2" style="color:#C0FF6B;">
+    <i class="fa-solid fa-code"></i> Edublix
+  </a>
+  <button class="md:hidden text-xl" onclick="document.getElementById('nav').classList.toggle('hidden')"><i class="fa-solid fa-bars"></i></button>
+  <div id="nav" class="hidden md:flex items-center gap-4">
+    <a class="text-sm hover:underline flex items-center gap-1" href="/"><i class="fa-solid fa-book-open"></i> Cursos</a>
+    {% if user.is_authenticated %}
+      <a class="text-sm hover:underline flex items-center gap-1" href="/dashboards/student/"><i class="fa-solid fa-gauge"></i> Dashboard</a>
+      {% if user.role == 'teacher' %}
+        <a class="text-sm hover:underline flex items-center gap-1" href="/dashboards/teacher/"><i class="fa-solid fa-chalkboard-user"></i> Professor</a>
+      {% endif %}
+      <a class="text-sm hover:underline flex items-center gap-1" href="/accounts/logout/"><i class="fa-solid fa-right-from-bracket"></i> Sair</a>
+    {% else %}
+      <a class="text-sm hover:underline flex items-center gap-1" href="/accounts/login/"><i class="fa-solid fa-right-to-bracket"></i> Entrar</a>
+      <a class="text-sm hover:underline flex items-center gap-1" href="/accounts/signup/"><i class="fa-solid fa-user-plus"></i> Criar conta</a>
+    {% endif %}
+    <button id="theme-toggle" onclick="toggleTheme()" class="px-3 py-1 rounded border flex items-center gap-2" style="border-color:#D5D5D5;">
+      <i class="fa-solid fa-moon"></i> Tema
+    </button>
+  </div>
+  </div>
+</nav>

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - Edublix{% endblock %}
+{% block content %}
+<div class="max-w-lg mx-auto border p-6" style="border-color:#D5D5D5; background: var(--card-bg);" data-aos="zoom-in">
+  <h1 class="text-xl font-semibold mb-2"><i class="fa-solid fa-credit-card text-limex mr-1"></i>Checkout (Simulado)</h1>
+  <p class="mb-4"><i class="fa-solid fa-book-open mr-1"></i>Curso: {{ payment.course.title }} — <i class="fa-solid fa-brazilian-real-sign"></i> {{ payment.amount }}</p>
+  <form method="post">{% csrf_token %}
+    <div class="flex gap-2">
+      <button name="action" value="pay" class="px-3 py-2 rounded text-blackx inline-flex items-center gap-2" style="background:#C0FF6B;"><i class="fa-solid fa-circle-check"></i> Pagar</button>
+      <button name="action" value="fail" class="px-3 py-2 rounded border" style="border-color:#D5D5D5;">Falhar</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard do Professor - Edublix{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4" data-aos="fade-right"><i class="fa-solid fa-chalkboard-user text-limex mr-2"></i>Dashboard do Professor</h1>
+<div class="space-y-3">
+  {% for c in courses %}
+    <div class="border p-4" style="border-color:#D5D5D5; background: var(--card-bg);" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="font-semibold flex items-center gap-2"><i class="fa-solid fa-book"></i>{{ c.title }}</div>
+          <div class="text-sm text-[var(--muted)]"><i class="fa-solid fa-users mr-1"></i>Alunos: {{ c.n_students|default:0 }}</div>
+        </div>
+        <a href="{% url 'courses:course_detail' c.pk %}" class="px-3 py-1 rounded text-blackx inline-flex items-center gap-2" style="background:#C0FF6B;"><i class="fa-solid fa-pen-to-square"></i> Gerenciar</a>
+      </div>
+    </div>
+  {% empty %}
+    <p>Sem cursos cadastrados.</p>
+  {% endfor %}
+  <p class="text-sm text-[var(--muted)]">Use o Admin para criar/editar cursos, módulos e desafios.</p>
+</div>
+{% endblock %}

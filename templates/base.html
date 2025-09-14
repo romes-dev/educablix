@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-br" class="h-full" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Edublix{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            neutralx: '#656565',
+            limex: '#C0FF6B',
+            grayx: '#D5D5D5',
+            blackx: '#000000',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff; --fg: #111827; --muted: #6b7280; --accent: #C0FF6B;
+      --card-bg:#ffffff; --border:#D5D5D5; --input-bg:#f9fafb; --input-text:#111827; --input-border:#D5D5D5;
+    }
+    .dark {
+      --bg: #0c0c0c; --fg: #e5e7eb; --muted: #9ca3af; --accent: #C0FF6B;
+      --card-bg:#121315; --border:#2a2a2a; --input-bg:#141516; --input-text:#e5e7eb; --input-border:#303030;
+    }
+    html { color-scheme: light; }
+    html.dark { color-scheme: dark; }
+    html, body { background: var(--bg); color: var(--fg); }
+    /* Form elements for readability (force override) */
+    input, select, textarea {
+      background-color: var(--input-bg) !important;
+      color: var(--input-text) !important;
+      border: 1px solid var(--input-border) !important;
+      border-radius: .375rem;
+      padding: .6rem .75rem;
+    }
+    .form-skin input, .form-skin select, .form-skin textarea { background-color: var(--input-bg) !important; color: var(--input-text) !important; border-color: var(--input-border) !important; }
+    input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+    input::placeholder, textarea::placeholder { color: var(--muted); opacity: .9; }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent) !important; box-shadow: 0 0 0 3px rgba(192,255,107,.25);
+    }
+    /* Autofill fixes */
+    input:-webkit-autofill, textarea:-webkit-autofill, select:-webkit-autofill {
+      -webkit-box-shadow: 0 0 0px 1000px var(--input-bg) inset !important;
+      -webkit-text-fill-color: var(--input-text) !important;
+      caret-color: var(--input-text) !important;
+    }
+    /* CodeMirror editor theme alignment */
+    .CodeMirror {
+      background: var(--input-bg) !important;
+      color: var(--input-text) !important;
+      border: 1px solid var(--input-border);
+      border-radius: .375rem;
+    }
+    .CodeMirror pre { color: var(--input-text) !important; }
+    .CodeMirror-gutters { background: var(--input-bg) !important; border-right: 1px solid var(--input-border) !important; }
+    .CodeMirror-linenumber { color: var(--muted) !important; }
+    .CodeMirror-cursor { border-left: 2px solid var(--input-text) !important; }
+
+    /* Hard overrides for dark mode problem areas */
+    html.dark body input,
+    html.dark body select,
+    html.dark body textarea { background-color: #141516 !important; color: #e5e7eb !important; border-color: #303030 !important; }
+    html.dark body input::placeholder,
+    html.dark body textarea::placeholder { color: #9ca3af !important; }
+    html.dark .CodeMirror { background: #141516 !important; color: #e5e7eb !important; border-color: #303030 !important; }
+    html.dark .CodeMirror-gutters { background: #141516 !important; border-right-color: #303030 !important; }
+    html.dark .CodeMirror pre { color: #e5e7eb !important; }
+  </style>
+  {% block head_extra %}{% endblock %}
+  {% load static %}
+</head>
+<body class="min-h-full flex flex-col">
+  <header class="border-b border-grayx/40 bg-[var(--bg)]">
+    {% include 'components/navbar.html' %}
+  </header>
+  <main class="flex-1 container mx-auto p-4">
+    {% if messages %}
+      <div class="space-y-2 mb-4">
+      {% for message in messages %}
+        <div class="p-3 rounded border {{ message.tags|default:'info' }}" style="border-color:#D5D5D5; background-color: rgba(192,255,107,.12);">
+          {{ message }}
+        </div>
+      {% endfor %}
+      </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="py-6 text-center text-sm text-[var(--muted)]">© Edublix</footer>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script>
+    const key = 'edublix-theme';
+    const btn = document.getElementById('theme-toggle');
+    function applyTheme(mode){
+      if(mode === 'dark') document.documentElement.classList.add('dark');
+      else document.documentElement.classList.remove('dark');
+      localStorage.setItem(key, mode);
+    }
+    const saved = localStorage.getItem(key) || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light');
+    applyTheme(saved);
+    window.toggleTheme = function(){ applyTheme(document.documentElement.classList.contains('dark')?'light':'dark'); };
+    if (window.AOS) { AOS.init({ once: true, duration: 600, easing: 'ease-out-cubic' }); }
+    // Celebrate only on milestone-tagged messages
+    const alerts = document.querySelectorAll('.milestone');
+    if (alerts.length && window.confetti) {
+      confetti({ particleCount: 120, spread: 70, origin: { y: 0.2 } });
+    }
+  </script>
+</body>
+</html>

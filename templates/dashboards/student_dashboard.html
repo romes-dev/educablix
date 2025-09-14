@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard do Aluno - Edublix{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-semibold mb-4" data-aos="fade-right"><i class="fa-solid fa-gauge text-limex mr-2"></i>Dashboard do Aluno</h1>
+<div class="mb-4 flex items-center gap-4" data-aos="fade-right">
+  <div class="border px-4 py-2 rounded" style="border-color:#D5D5D5; background: var(--card-bg);">
+    <span class="text-sm text-[var(--muted)]">Seu nível</span>
+    <div class="text-xl font-semibold flex items-center gap-2"><i class="fa-solid fa-star text-limex"></i> {{ user_level }}</div>
+  </div>
+  <div class="border px-4 py-2 rounded" style="border-color:#D5D5D5; background: var(--card-bg);">
+    <span class="text-sm text-[var(--muted)]">XP até o próximo nível</span>
+    <div class="text-xl font-semibold flex items-center gap-2"><i class="fa-solid fa-bolt text-limex"></i> {{ xp_to_next }}</div>
+  </div>
+</div>
+<div class="grid md:grid-cols-2 gap-6">
+  <div class="space-y-4">
+    <h2 class="text-xl font-semibold" data-aos="fade-right">Suas matrículas</h2>
+    {% for card in cards %}
+      {% with e=card.enrollment percent=card.percent %}
+      <div class="border p-4" style="border-color:#D5D5D5; background: var(--card-bg);" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+        <div class="flex items-center justify-between mb-2">
+          <a href="{% url 'courses:course_detail' e.course.pk %}" class="font-semibold hover:underline flex items-center gap-2"><i class="fa-solid fa-graduation-cap text-limex"></i>{{ e.course.title }}</a>
+          <span class="text-sm flex items-center gap-1"><i class="fa-solid fa-flag-checkered text-limex"></i>{{ percent }}%</span>
+        </div>
+        <div class="h-2 bg-grayx/40 rounded">
+          <div class="h-2 rounded" style="width: {{ percent }}%; background:#C0FF6B"></div>
+        </div>
+        <div class="mt-2 text-sm text-[var(--muted)]">
+          {% if percent == 100 %}
+            <i class="fa-solid fa-trophy text-limex"></i> Concluído! Parabéns!
+          {% elif percent >= 50 %}
+            <i class="fa-solid fa-medal text-limex"></i> Ótimo progresso! Continue!
+          {% else %}
+            <i class="fa-solid fa-shoe-prints text-limex"></i> Vamos avançar para os próximos módulos.
+          {% endif %}
+        </div>
+      </div>
+      {% endwith %}
+    {% empty %}
+      <p>Você ainda não está matriculado em cursos.</p>
+    {% endfor %}
+  </div>
+  <div>
+    <h2 class="text-xl font-semibold mb-2" data-aos="fade-left">Últimas submissões</h2>
+    <div class="space-y-3">
+      {% for s in submissions %}
+        <div class="border p-3 text-sm" style="border-color:#D5D5D5; background: var(--card-bg);" data-aos="fade-left" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+          <div class="flex items-center gap-2"><i class="fa-solid fa-code"></i><strong>{{ s.challenge.module.title }}</strong> — {{ s.created_at }}</div>
+          <div>Status: {% if s.is_correct %}<span class="text-limex">Correto</span>{% else %}Incorreto{% endif %}</div>
+        </div>
+      {% empty %}
+        <p>Sem submissões ainda.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+<div class="grid md:grid-cols-2 gap-6 mt-8">
+  <div class="border p-4" style="border-color:#D5D5D5; background: var(--card-bg);" data-aos="fade-up">
+    <h3 class="font-semibold mb-2"><i class="fa-solid fa-bolt text-limex mr-2"></i>Seu XP</h3>
+    <div class="mb-1 text-sm">Total XP: <strong>{{ total_xp }}</strong> — Próximo nível em {{ xp_to_next }}</div>
+    <div class="h-2 bg-grayx/40 rounded">
+      <div class="h-2 rounded" style="width: {{ total_xp|add:0|floatformat:0 }}px; max-width: 100%; background:#C0FF6B"></div>
+    </div>
+    <div class="mt-2 text-sm text-[var(--muted)]"><i class="fa-solid fa-fire text-limex mr-1"></i>Maior sequência diária: {{ best_streak }} {{ best_streak|yesno:"dias,dia" }}</div>
+  </div>
+  <div class="border p-4" style="border-color:#D5D5D5; background: var(--card-bg);" data-aos="fade-up" data-aos-delay="200">
+    <h3 class="font-semibold mb-2"><i class="fa-solid fa-trophy text-limex mr-2"></i>Suas Conquistas</h3>
+    <div class="flex flex-wrap gap-3">
+      {% for ub in badges %}
+        <div class="flex items-center gap-2 text-sm border px-3 py-2 rounded" style="border-color:#D5D5D5;">
+          <i class="{{ ub.badge.icon }} text-limex"></i>
+          <div>
+            <div class="font-medium">{{ ub.badge.name }}</div>
+            <div class="text-[var(--muted)]">{{ ub.badge.description }}</div>
+          </div>
+        </div>
+      {% empty %}
+        <div class="text-sm text-[var(--muted)]">Conclua módulos para ganhar suas primeiras medalhas!</div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

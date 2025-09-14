@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}2FA - Edublix{% endblock %}
+{% block content %}
+<div class="max-w-xl mx-auto p-6 border" style="border-color:#D5D5D5;">
+  <h1 class="text-xl font-semibold mb-2">Habilitar 2FA</h1>
+  {% if otp_uri %}
+    <p class="mb-3">Adicione este 2FA no seu app: <span class="break-all">{{ otp_uri }}</span></p>
+  {% else %}
+    <p class="mb-3">2FA requer pyotp instalado.</p>
+  {% endif %}
+  <form method="post">{% csrf_token %}
+    <button class="px-4 py-2 rounded text-blackx" style="background:#C0FF6B;">Habilitar</button>
+  </form>
+{% endblock %}
+

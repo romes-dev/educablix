@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Entrar - Edublix{% endblock %}
+{% block content %}
+<div class="max-w-md mx-auto border form-skin" style="border-color:#D5D5D5; background: var(--card-bg);" data-aos="zoom-in">
+  <form method="post" class="p-6 space-y-4 form-skin">
+    <h1 class="text-xl font-semibold">Entrar</h1>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="px-4 py-2 rounded text-blackx" style="background:#C0FF6B;">Entrar</button>
+  </form>
+  <div class="p-4 text-sm text-center">
+    <a class="hover:underline" href="{% url 'accounts:signup' %}">Criar conta</a>
+  </div>
+</div>
+{% endblock %}

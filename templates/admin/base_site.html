@@ -1,0 +1,22 @@
+{% extends "admin/base.html" %}
+{% block title %}Edublix Admin{% endblock %}
+{% block extrastyle %}
+<style>
+  :root { --admin-input-bg:#f9fafb; --admin-input-text:#111827; --admin-input-border:#d1d5db; }
+  html.dark { --admin-input-bg:#141516; --admin-input-text:#e5e7eb; --admin-input-border:#303030; }
+  body, #header, .module caption { background: var(--bg, #fff); color: var(--fg, #111); }
+  input, select, textarea { background: var(--admin-input-bg) !important; color: var(--admin-input-text) !important; border:1px solid var(--admin-input-border) !important; }
+  ::placeholder { color:#9ca3af; }
+</style>
+{% endblock %}
+{% block extrahead %}
+<script>
+  (function(){
+    try{
+      const key='edublix-theme';
+      const saved=localStorage.getItem(key);
+      if(saved==='dark') document.documentElement.classList.add('dark');
+    }catch(e){}
+  })();
+  </script>
+{% endblock %}

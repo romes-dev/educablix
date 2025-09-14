@@ -1,0 +1,144 @@
+{% extends 'base.html' %}
+{% block title %}Aprenda a programar com Edublix{% endblock %}
+{% block content %}
+<section class="py-10" data-aos="fade-up">
+  <div class="text-center max-w-3xl mx-auto">
+    <h1 class="text-3xl md:text-5xl font-extrabold mb-4">Aprenda Programação de forma envolvente</h1>
+    <p class="text-lg text-[var(--muted)] mb-6">Cursos com história, desafios com código, feedback imediato e trilhas gamificadas.</p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href="{% url 'courses:course_list' %}" class="px-5 py-3 rounded-full text-blackx" style="background:#C0FF6B;">Ver cursos</a>
+      <a href="{% url 'accounts:signup' %}" class="px-5 py-3 rounded-full border" style="border-color:#D5D5D5;">Criar conta</a>
+    </div>
+  </div>
+</section>
+
+<section class="py-8" data-aos="fade-up">
+  <h2 class="text-2xl font-semibold mb-4 text-center">Categorias</h2>
+  <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+    {% for cat in categories %}
+      <div class="rounded-2xl p-5 border shadow-sm" style="border-color:#D5D5D5; background: var(--card-bg);">
+        <div class="flex items-center gap-2 font-semibold"><i class="fa-solid fa-folder text-limex"></i>{{ cat.name }}</div>
+      </div>
+    {% empty %}
+      <div class="rounded-2xl p-5 border shadow-sm text-center text-[var(--muted)]" style="border-color:#D5D5D5; background: var(--card-bg);">Categorias em breve</div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="py-8" data-aos="fade-up">
+  <h2 class="text-2xl font-semibold mb-4 text-center">Cursos em destaque</h2>
+  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for c in courses %}
+      <div class="rounded-2xl overflow-hidden border shadow-sm" style="border-color:#D5D5D5; background: var(--card-bg);">
+        <img src="{{ c.image_url|default:'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=800' }}" alt="{{ c.title }}" class="w-full h-40 object-cover">
+        <div class="p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">{{ c.title }}</div>
+            {% if c.is_premium %}<span class="text-xs px-2 py-0.5 rounded-full" style="background: rgba(192,255,107,.15); color:#C0FF6B;">Premium</span>{% endif %}
+          </div>
+          <div class="text-sm text-[var(--muted)] line-clamp-2">{{ c.description }}</div>
+          <div class="flex items-center gap-3 text-sm">
+            <img src="https://ui-avatars.com/api/?name={{ c.instructor.username|default:'Instrutor' }}&background=222&color=fefefe" class="w-6 h-6 rounded-full"/>
+            <span>{{ c.instructor.username|default:'Instrutor' }}</span>
+          </div>
+          <div class="flex items-center justify-between text-sm">
+            <div class="flex items-center gap-1">
+              {% for i in "12345" %}
+                {% if forloop.counter <= c.rating|default:5 %}
+                  <i class="fa-solid fa-star" style="color:#C0FF6B"></i>
+                {% else %}
+                  <i class="fa-regular fa-star" style="color:#C0FF6B"></i>
+                {% endif %}
+              {% endfor %}
+            </div>
+            <div>{% if c.is_premium %}R$ {{ c.price_amount }}{% else %}Gratuito{% endif %}</div>
+          </div>
+          <div class="flex gap-2 pt-2">
+            <button data-modal-target="course-{{ c.id }}" class="px-3 py-1 rounded border" style="border-color:#D5D5D5;">Saiba mais</button>
+            <a href="{% url 'courses:course_detail' c.pk %}" class="px-3 py-1 rounded text-blackx" style="background:#C0FF6B;">Ver curso</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal -->
+      <div id="course-{{ c.id }}" class="fixed inset-0 hidden items-center justify-center z-50">
+        <div class="absolute inset-0 bg-black/60" data-close="course-{{ c.id }}"></div>
+        <div class="relative max-w-2xl w-[92%] rounded-2xl overflow-hidden border shadow-lg" style="border-color:#D5D5D5; background: var(--card-bg);">
+          <div class="p-4 border-b" style="border-color:#D5D5D5;">
+            <div class="flex items-center justify-between">
+              <div class="font-semibold">{{ c.title }}</div>
+              <button data-close="course-{{ c.id }}" class="text-[var(--muted)]"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+          </div>
+          <div class="p-4 space-y-3">
+            <img src="{{ c.image_url|default:'https://images.unsplash.com/photo-1518779578993-ec3579fee39f?w=1200' }}" class="w-full h-56 object-cover rounded" />
+            <p>{{ c.description }}</p>
+            <div class="flex items-center gap-3 text-sm">
+              <img src="https://ui-avatars.com/api/?name={{ c.instructor.username|default:'Instrutor' }}&background=222&color=fefefe" class="w-6 h-6 rounded-full"/>
+              <span>{{ c.instructor.username|default:'Instrutor' }}</span>
+            </div>
+          </div>
+          <div class="p-4 flex justify-end gap-2 border-t" style="border-color:#D5D5D5;">
+            <button data-close="course-{{ c.id }}" class="px-3 py-1 rounded border" style="border-color:#D5D5D5;">Fechar</button>
+            <a href="{% url 'courses:course_detail' c.pk %}" class="px-3 py-1 rounded text-blackx" style="background:#C0FF6B;">Ver curso</a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="py-12" data-aos="fade-up">
+  <h2 class="text-2xl font-semibold mb-4 text-center">Planos</h2>
+  <div class="grid md:grid-cols-3 gap-6">
+    <div class="rounded-2xl p-6 border shadow-sm flex flex-col" style="border-color:#D5D5D5; background: var(--card-bg);">
+      <div class="text-center font-semibold text-lg mb-2">Básico</div>
+      <div class="text-center text-3xl font-bold mb-4">R$ 0/mês</div>
+      <ul class="text-sm space-y-2 mb-6">
+        <li><i class="fa-solid fa-check text-limex"></i> Acesso a cursos selecionados</li>
+        <li><i class="fa-solid fa-check text-limex"></i> Desafios com feedback</li>
+        <li><i class="fa-solid fa-check text-limex"></i> Trilhas e conquistas</li>
+      </ul>
+      <a href="{% url 'accounts:signup' %}" class="mt-auto px-4 py-2 rounded text-blackx text-center" style="background:#C0FF6B;">Começar</a>
+    </div>
+    <div class="rounded-2xl p-6 border shadow-sm flex flex-col" style="border-color:#D5D5D5; background: var(--card-bg);">
+      <div class="text-center font-semibold text-lg mb-2">Pro</div>
+      <div class="text-center text-3xl font-bold mb-4">R$ 29/mês</div>
+      <ul class="text-sm space-y-2 mb-6">
+        <li><i class="fa-solid fa-check text-limex"></i> Todos os cursos regulares</li>
+        <li><i class="fa-solid fa-check text-limex"></i> Hints por IA</li>
+        <li><i class="fa-solid fa-check text-limex"></i> Conquistas e XP</li>
+      </ul>
+      <a href="{% url 'accounts:signup' %}" class="mt-auto px-4 py-2 rounded text-blackx text-center" style="background:#C0FF6B;">Assinar</a>
+    </div>
+    <div class="rounded-2xl p-6 border shadow-sm flex flex-col" style="border-color:#D5D5D5; background: var(--card-bg);">
+      <div class="text-center font-semibold text-lg mb-2">Ultimate</div>
+      <div class="text-center text-3xl font-bold mb-4">R$ 59/mês</div>
+      <ul class="text-sm space-y-2 mb-6">
+        <li><i class="fa-solid fa-check text-limex"></i> Tudo do Pro</li>
+        <li><i class="fa-solid fa-check text-limex"></i> Cursos premium</li>
+        <li><i class="fa-solid fa-check text-limex"></i> Suporte prioritário</li>
+      </ul>
+      <a href="{% url 'accounts:signup' %}" class="mt-auto px-4 py-2 rounded text-blackx text-center" style="background:#C0FF6B;">Assinar</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Modal handling
+  document.querySelectorAll('[data-modal-target]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-modal-target');
+      const el = document.getElementById(id);
+      if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = btn.getAttribute('data-close');
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    });
+  });
+</script>
+{% endblock %}

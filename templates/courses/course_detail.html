@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}{{ course.title }} - Edublix{% endblock %}
+{% block content %}
+<div class="flex items-start gap-8 flex-col md:flex-row" data-aos="fade-up">
+  <div class="flex-1">
+    <h1 class="text-2xl font-semibold mb-2"><i class="fa-solid fa-graduation-cap text-limex mr-2"></i>{{ course.title }}</h1>
+    <p class="mb-4">{{ course.description }}</p>
+    {% if modules %}
+      <div class="mb-6">
+        <h2 class="font-semibold mb-2">Trilha de Aprendizado</h2>
+        <div class="relative h-2 rounded bg-grayx/40">
+          <div class="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-1 bg-grayx/40 rounded"></div>
+          <div class="relative flex justify-between">
+            {% for item in module_statuses %}
+              <div class="w-3 h-3 rounded-full border" style="border-color:#D5D5D5; {% if item.status == 'completed' %}background:#C0FF6B;{% elif item.status == 'unlocked' %}background:#9ca3af;{% else %}background:#6b7280; opacity:.5;{% endif %}" data-aos="zoom-in" data-aos-delay="{{ forloop.counter0|add:1 }}00" title="{{ item.module.title }}"></div>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    {% endif %}
+    {% if course.storyline %}
+      <div class="mb-6"><h2 class="font-semibold mb-1">História</h2><p class="whitespace-pre-line">{{ course.storyline }}</p></div>
+    {% endif %}
+    <h2 class="font-semibold mb-2">Módulos</h2>
+    <ol class="space-y-2">
+      {% for m in modules %}
+        <li class="border p-3 rounded-xl" style="border-color:#D5D5D5; background: var(--card-bg);" data-aos="fade-up" data-aos-delay="{{ forloop.counter0|add:1 }}00">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2"><i class="fa-solid fa-list-ol text-limex"></i>{{ m.order }}. {{ m.title }}</div>
+            {% if enrollment %}
+              <a class="text-sm hover:underline inline-flex items-center gap-1" href="{% url 'courses:module_detail' course.pk m.order %}"><i class="fa-solid fa-arrow-right"></i> Acessar</a>
+            {% else %}
+              <span class="text-sm">Matricule-se para acessar</span>
+            {% endif %}
+          </div>
+        </li>
+      {% endfor %}
+    </ol>
+  </div>
+  <div class="w-full md:w-80 border p-4" style="border-color:#D5D5D5;" data-aos="fade-left">
+    {% if enrollment %}
+      <div class="font-semibold mb-2">Você está matriculado</div>
+      <a href="{% url 'courses:module_detail' course.pk 1 %}" class="px-3 py-2 rounded block text-center text-blackx inline-flex items-center gap-2 justify-center" style="background:#C0FF6B;"><i class="fa-solid fa-play"></i> Começar</a>
+    {% else %}
+      {% if course.is_premium %}
+        <div class="font-semibold mb-2">Curso Premium</div>
+        <div class="mb-3">Preço: R$ {{ course.price_amount }}</div>
+        <a href="{% url 'payments:checkout' course.pk %}" class="px-3 py-2 rounded block text-center text-blackx inline-flex items-center gap-2 justify-center" style="background:#C0FF6B;"><i class="fa-solid fa-credit-card"></i> Comprar acesso</a>
+      {% else %}
+        <a href="{% url 'courses:enroll' course.pk %}" class="px-3 py-2 rounded block text-center text-blackx inline-flex items-center gap-2 justify-center" style="background:#C0FF6B;"><i class="fa-solid fa-user-check"></i> Matricular-se</a>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
